@@ -26,5 +26,5 @@ spring:
         
 logging:
   file:
-    name: logs/movie_catalog
+    name: movie-catalog-service/logs/movie_catalog
   
