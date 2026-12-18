@@ -1,0 +1,33 @@
+server:
+  port: 8081
+  
+spring:
+  application:
+    name: ai-agent
+    
+  profiles:
+    default: ollama
+    
+  ai:
+    model:
+      chat: ollama
+      
+      #openAI required by default, off this options
+      audio:
+        speech: none
+        transcription: none
+      embedding: none
+      decision: none
+      image: none
+      moderation: none
+      
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen2.5:3b
+        options:
+          num-ctx: 8192
+      init:
+        timeout: 10m
+        retry:
+          max-attempts: 1
