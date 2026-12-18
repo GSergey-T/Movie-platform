@@ -13,8 +13,8 @@ spring:
     hikari:
       driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5433/movie_catalog
-    username: 
-    password: 
+    username: ${POSTGRES_USERNAME}
+    password: ${POSTGRES_PASSWORD}
   
   jpa:
     hibernate:

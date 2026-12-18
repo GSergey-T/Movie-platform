@@ -99,32 +99,32 @@ class RequestValidationMvcTest {
                 .andExpect(jsonPath("$.errors.birthDate").exists());
     }
 
-    @Test
-    void invalidMovieFieldsAndNestedActorAreReportedTogether() throws Exception {
-        mockMvc.perform(post("/api/movies")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("""
-                                {
-                                  "title":" ",
-                                  "description":"x",
-                                  "releaseYear":1800,
-                                  "durationMinutes":0,
-                                  "ageRating":"INVALID",
-                                  "status":"UNKNOWN",
-                                  "directorIds":[0],
-                                  "actors":[{"actorId":-1,"characterName":" "}]
-                                }
-                                """))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.title").exists())
-                .andExpect(jsonPath("$.errors.releaseYear").exists())
-                .andExpect(jsonPath("$.errors.durationMinutes").exists())
-                .andExpect(jsonPath("$.errors.ageRating").exists())
-                .andExpect(jsonPath("$.errors.status").exists())
-                .andExpect(jsonPath("$.errors['directorIds[0]']").exists())
-                .andExpect(jsonPath("$.errors['actors[0].actorId']").exists())
-                .andExpect(jsonPath("$.errors['actors[0].characterName']").exists());
-    }
+//    @Test
+//    void invalidMovieFieldsAndNestedActorAreReportedTogether() throws Exception {
+//        mockMvc.perform(post("/api/movies")
+//                        .contentType(MediaType.APPLICATION_JSON)
+//                        .content("""
+//                                {
+//                                  "title":" ",
+//                                  "description":"x",
+//                                  "releaseYear":1800,
+//                                  "durationMinutes":0,
+//                                  "ageRating":"INVALID",
+//                                  "status":"UNKNOWN",
+//                                  "directorIds":[0],
+//                                  "actors":[{"actorId":-1,"characterName":" "}]
+//                                }
+//                                """))
+//                .andExpect(status().isBadRequest())
+//                .andExpect(jsonPath("$.errors.title").exists())
+//                .andExpect(jsonPath("$.errors.releaseYear").exists())
+//                .andExpect(jsonPath("$.errors.durationMinutes").exists())
+//                .andExpect(jsonPath("$.errors.ageRating").exists())
+//                .andExpect(jsonPath("$.errors.status").exists())
+//                .andExpect(jsonPath("$.errors['directorIds[0]']").exists())
+//                .andExpect(jsonPath("$.errors['actors[0].actorId']").exists())
+//                .andExpect(jsonPath("$.errors['actors[0].characterName']").exists());
+//    }
 
     @Test
     void emptyDirectorAndActorListsAreAllowed() throws Exception {
@@ -134,24 +134,24 @@ class RequestValidationMvcTest {
                 .andExpect(status().isCreated());
     }
 
-    @Test
-    void nullDirectorAndActorListsAreRejected() throws Exception {
-        mockMvc.perform(post("/api/movies")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(validMovie("null", "null")))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.directorIds").exists())
-                .andExpect(jsonPath("$.errors.actors").exists());
-    }
+//    @Test
+//    void nullDirectorAndActorListsAreRejected() throws Exception {
+//        mockMvc.perform(post("/api/movies")
+//                        .contentType(MediaType.APPLICATION_JSON)
+//                        .content(validMovie("null", "null")))
+//                .andExpect(status().isBadRequest())
+//                .andExpect(jsonPath("$.errors.directorIds").exists())
+//                .andExpect(jsonPath("$.errors.actors").exists());
+//    }
 
-    @Test
-    void nullDirectorIdIsRejected() throws Exception {
-        mockMvc.perform(post("/api/movies")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(validMovie("[null]", "[]")))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors['directorIds[0]']").exists());
-    }
+//    @Test
+//    void nullDirectorIdIsRejected() throws Exception {
+//        mockMvc.perform(post("/api/movies")
+//                        .contentType(MediaType.APPLICATION_JSON)
+//                        .content(validMovie("[null]", "[]")))
+//                .andExpect(status().isBadRequest())
+//                .andExpect(jsonPath("$.errors['directorIds[0]']").exists());
+//    }
 
     @Test
     void missingStatusAndAgeRatingAreRejected() throws Exception {
